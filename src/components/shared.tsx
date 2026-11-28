@@ -36,6 +36,15 @@ export function Pct({ value, signed = true, tone = "auto", className }: { value:
   return <span className={cn("tabular", color, className)}>{f.pct(value, { signed })}</span>;
 }
 
+/** Icon as a component (client callers) or a rendered element (server callers: functions cannot cross the RSC boundary). */
+export type IconProp = LucideIcon | React.ReactElement;
+
+function renderIcon(icon: IconProp, className: string) {
+  if (React.isValidElement<{ className?: string }>(icon)) return React.cloneElement(icon, { className: cn(className, icon.props.className) });
+  const Icon = icon as LucideIcon;
+  return <Icon className={className} />;
+}
+
 export function HintIcon({ text }: { text: string }) {
   return (
     <Popover>
@@ -51,7 +60,7 @@ export function KpiCard({
   label,
   value,
   sub,
-  icon: Icon,
+  icon,
   hint,
   tone,
   change,
@@ -60,7 +69,7 @@ export function KpiCard({
   label: string;
   value: React.ReactNode;
   sub?: React.ReactNode;
-  icon?: LucideIcon;
+  icon?: IconProp;
   hint?: string;
   tone?: "positive" | "negative" | "default";
   change?: number | null;
@@ -70,7 +79,7 @@ export function KpiCard({
   return (
     <Card className={cn("flex min-w-0 flex-col gap-2 p-4", className)}>
       <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-        {Icon && <Icon className="size-3.5 shrink-0" />}
+        {icon && renderIcon(icon, "size-3.5 shrink-0")}
         <span className="truncate">{label}</span>
         {hint && <HintIcon text={hint} />}
       </div>
@@ -123,11 +132,11 @@ export function LossBadge() {
   );
 }
 
-export function EmptyState({ icon: Icon, title, text, action, className }: { icon: LucideIcon; title: string; text?: string; action?: React.ReactNode; className?: string }) {
+export function EmptyState({ icon, title, text, action, className }: { icon: IconProp; title: string; text?: string; action?: React.ReactNode; className?: string }) {
   return (
     <div className={cn("flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-12 text-center", className)}>
       <span className="mb-3 flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-        <Icon className="size-6" />
+        {renderIcon(icon, "size-6")}
       </span>
       <h3 className="font-semibold">{title}</h3>
       {text && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{text}</p>}

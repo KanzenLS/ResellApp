@@ -38,7 +38,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
       <>
         <PageHeader title={t.dashboard.title} subtitle={t.dashboard.subtitle} />
         <EmptyState
-          icon={Sparkles}
+          icon={<Sparkles />}
           title={t.dashboard.emptyTitle}
           text={t.dashboard.emptyText}
           action={
@@ -111,20 +111,20 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
 
       <div className="flex flex-col gap-4 sm:gap-5">
         <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={t.common.realized}>
-          <KpiCard label={t.metrics.revenue} icon={Banknote} value={<Money cents={realized.revenue} tone="none" />} change={ch(realized.revenue, "revenue")} />
+          <KpiCard label={t.metrics.revenue} icon={<Banknote />} value={<Money cents={realized.revenue} tone="none" />} change={ch(realized.revenue, "revenue")} />
           <KpiCard
             label={t.metrics.realizedProfit}
-            icon={TrendingUp}
+            icon={<TrendingUp />}
             value={<Money cents={realized.profit} signed />}
             change={ch(realized.profit, "profit")}
             sub={realized.lossCount > 0 ? <span className="text-negative">{realized.lossCount}× {t.common.loss.toLowerCase()}</span> : undefined}
           />
-          <KpiCard label={t.metrics.productsSold} icon={PackageCheck} value={realized.count} change={ch(realized.count, "count")} />
-          <KpiCard label={t.metrics.avgRoi} icon={Percent} hint={t.metrics.avgRoiHint} value={<Pct value={realized.roi} />} sub={<>{t.metrics.margin} <Pct value={realized.margin} tone="none" signed={false} /></>} />
-          <KpiCard label={t.metrics.purchaseCosts} icon={ShoppingBag} value={<Money cents={realized.purchaseCost} tone="none" />} />
-          <KpiCard label={t.metrics.additionalExpenses} icon={Wrench} value={<Money cents={realized.expenseCost} tone="none" />} />
-          <KpiCard label={t.metrics.avgProfit} icon={Coins} value={<Money cents={realized.avgProfit} signed />} />
-          <KpiCard label={t.metrics.avgTimeToSell} icon={Receipt} value={realized.avgDaysToSell === null ? "—" : `${Math.round(realized.avgDaysToSell)} ${t.common.days}`} />
+          <KpiCard label={t.metrics.productsSold} icon={<PackageCheck />} value={realized.count} change={ch(realized.count, "count")} />
+          <KpiCard label={t.metrics.avgRoi} icon={<Percent />} hint={t.metrics.avgRoiHint} value={<Pct value={realized.roi} />} sub={<>{t.metrics.margin} <Pct value={realized.margin} tone="none" signed={false} /></>} />
+          <KpiCard label={t.metrics.purchaseCosts} icon={<ShoppingBag />} value={<Money cents={realized.purchaseCost} tone="none" />} />
+          <KpiCard label={t.metrics.additionalExpenses} icon={<Wrench />} value={<Money cents={realized.expenseCost} tone="none" />} />
+          <KpiCard label={t.metrics.avgProfit} icon={<Coins />} value={<Money cents={realized.avgProfit} signed />} />
+          <KpiCard label={t.metrics.avgTimeToSell} icon={<Receipt />} value={realized.avgDaysToSell === null ? "—" : `${Math.round(realized.avgDaysToSell)} ${t.common.days}`} />
         </section>
 
         <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
@@ -138,10 +138,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: SP
             <p className="text-xs text-muted-foreground">{t.dashboard.inventoryNote}</p>
           </div>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <KpiCard label={t.metrics.activeInventory} icon={Boxes} value={inv.count} />
-            <KpiCard label={t.metrics.capitalInvested} icon={Wallet} value={<Money cents={inv.cost} tone="none" />} />
-            <KpiCard label={t.metrics.expectedRevenue} icon={Package} hint={t.metrics.expectedHint} value={<Money cents={inv.expectedRevenue} tone="none" className="opacity-80" />} sub={`${inv.pricedCount}/${inv.count}`} />
-            <KpiCard label={t.metrics.expectedProfit} icon={PiggyBank} hint={t.metrics.expectedHint} value={<Money cents={inv.expectedProfit} signed className="opacity-80" />} sub={<span className="italic">{t.common.expected}</span>} />
+            <KpiCard label={t.metrics.activeInventory} icon={<Boxes />} value={inv.count} />
+            <KpiCard label={t.metrics.capitalInvested} icon={<Wallet />} value={<Money cents={inv.cost} tone="none" />} />
+            <KpiCard label={t.metrics.expectedRevenue} icon={<Package />} hint={t.metrics.expectedHint} value={<Money cents={inv.expectedRevenue} tone="none" className="opacity-80" />} sub={`${inv.pricedCount}/${inv.count}`} />
+            <KpiCard label={t.metrics.expectedProfit} icon={<PiggyBank />} hint={t.metrics.expectedHint} value={<Money cents={inv.expectedProfit} signed className="opacity-80" />} sub={<span className="italic">{t.common.expected}</span>} />
           </div>
         </section>
 
