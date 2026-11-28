@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import { getProfile, getSettings } from "@/lib/data";
 import { getUser } from "@/lib/supabase/server";
 import { getDict } from "@/lib/i18n";
 import { SettingsShell } from "@/components/settings/settings-shell";
 import { ProfileForm } from "@/components/settings/forms";
 
-export const metadata: Metadata = { title: "Profile" };
+export const generateMetadata = () => pageTitle((t) => t.settings.profile);
 
 export default async function ProfilePage() {
   const [settings, profile, user] = await Promise.all([getSettings(), getProfile(), getUser()]);

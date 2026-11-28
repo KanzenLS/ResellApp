@@ -52,7 +52,10 @@ export async function signUpOwner(_prev: ActionResult<{ confirm: boolean }> | nu
   if (error) {
     // The database trigger rejects any second account.
     if (/closed|database error/i.test(error.message)) return fail("auth.setupClosed");
-    return fail(error.message);
+    // Never surface raw (English) provider messages; map to localized keys.
+    if (/password/i.test(error.message)) return fail("validation.passwordShort", { password: "validation.passwordShort" });
+    if (/email/i.test(error.message)) return fail("validation.invalidEmail", { email: "validation.invalidEmail" });
+    return fail("common.unexpectedError");
   }
   if (data.session) redirect("/");
   return ok({ confirm: true });

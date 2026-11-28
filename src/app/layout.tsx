@@ -8,7 +8,7 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter",
 
 export const metadata: Metadata = {
   title: { default: "Resell", template: "%s · Resell" },
-  description: "Personal reselling management — inventory, investments, profit and analytics.",
+  description: "Lično upravljanje preprodajom — inventar, investicije, profit i analitika.",
   applicationName: "Resell",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Resell", statusBarStyle: "default" },

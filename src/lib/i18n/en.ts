@@ -55,6 +55,9 @@ export const en = {
     noData: "No data for this period yet.",
     deleted: "Deleted",
     saved: "Saved",
+    copy: "copy",
+    removeFilter: "Remove filter",
+    mainNav: "Main navigation",
   },
   auth: {
     signIn: "Sign in",

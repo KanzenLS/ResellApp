@@ -27,7 +27,7 @@ export async function changePassword(input: unknown): Promise<ActionResult> {
   const parsed = z.object({ password: z.string().min(8, { error: "validation.passwordShort" }).max(200) }).safeParse(input);
   if (!parsed.success) return zodFail(parsed.error);
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
-  if (error) return fail(error.message);
+  if (error) return fail(/password/i.test(error.message) ? "validation.passwordShort" : "common.unexpectedError");
   return ok();
 }
 

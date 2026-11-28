@@ -297,10 +297,11 @@ function profitLabel(p: Profitability, t: ReturnType<typeof useT>["t"]) {
 }
 
 function FilterChip({ label, onClear }: { label: string; onClear: () => void }) {
+  const { t } = useT();
   return (
     <span className="inline-flex items-center gap-1 rounded-full border bg-card py-1 pl-3 pr-1 text-xs font-medium">
       {label}
-      <button onClick={onClear} className="rounded-full p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Remove filter">
+      <button onClick={onClear} className="rounded-full p-0.5 text-muted-foreground hover:bg-accent hover:text-foreground" aria-label={t.common.removeFilter}>
         <X className="size-3.5" />
       </button>
     </span>

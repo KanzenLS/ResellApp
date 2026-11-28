@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CirclePlus } from "lucide-react";
@@ -10,7 +10,7 @@ import { InventoryView } from "@/components/inventory/inventory-view";
 import { isInInventory } from "@/lib/finance";
 import { fmt } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Inventory" };
+export const generateMetadata = () => pageTitle((t) => t.nav.inventory);
 
 export default async function InventoryPage() {
   const ds = await loadDataset();

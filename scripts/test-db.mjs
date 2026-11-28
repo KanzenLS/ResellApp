@@ -51,7 +51,7 @@ await expectOk("another uid cannot update owner rows (0 rows affected)", async (
 
 console.log("\n# Products & constraints");
 await asUser(owner);
-const cat = (await q("select id from public.categories where name='Smartphones'")).rows[0].id;
+const cat = (await q("select id from public.categories where name='Mobilni telefoni'")).rows[0].id;
 const plat = (await q("select id from public.platforms where name='Limundo'")).rows[0].id;
 let pid;
 await expectOk("insert unsold product without sale price/date", async () => {

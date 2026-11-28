@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import { getProductRows, getSettings } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { SettingsShell } from "@/components/settings/settings-shell";
 import { CatalogManager } from "@/components/settings/catalog-manager";
 
-export const metadata: Metadata = { title: "Categories" };
+export const generateMetadata = () => pageTitle((t) => t.categories.title);
 
 export default async function CategoriesPage() {
   const [settings, rows] = await Promise.all([getSettings(), getProductRows()]);

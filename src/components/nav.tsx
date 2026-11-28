@@ -29,7 +29,7 @@ export function Sidebar({ name }: { name: string | null }) {
         <Logo className="size-8" />
         <span className="text-lg font-semibold tracking-tight">Resell</span>
       </Link>
-      <nav className="flex flex-1 flex-col gap-1" aria-label="Main">
+      <nav className="flex flex-1 flex-col gap-1" aria-label={t.common.mainNav}>
         {ITEMS.map(({ href, key, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
@@ -64,7 +64,7 @@ export function BottomNav() {
   const pathname = usePathname();
   const { t } = useT();
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-safe backdrop-blur supports-[backdrop-filter]:bg-card/80 md:hidden">
+    <nav aria-label={t.common.mainNav} className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-safe backdrop-blur supports-[backdrop-filter]:bg-card/80 md:hidden">
       <div className="mx-auto grid h-16 max-w-lg grid-cols-5 px-safe">
         {ITEMS.map(({ href, key, icon: Icon }) => {
           const active = isActive(pathname, href);

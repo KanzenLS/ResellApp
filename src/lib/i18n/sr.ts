@@ -57,6 +57,9 @@ export const sr: Dict = {
     noData: "Još nema podataka za ovaj period.",
     deleted: "Obrisano",
     saved: "Sačuvano",
+    copy: "kopija",
+    removeFilter: "Ukloni filter",
+    mainNav: "Glavna navigacija",
   },
   auth: {
     signIn: "Prijavi se",

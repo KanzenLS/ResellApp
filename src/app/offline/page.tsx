@@ -4,7 +4,7 @@ import { getDict } from "@/lib/i18n";
 import { Logo } from "@/components/logo";
 import { ReloadButton } from "./reload-button";
 
-export const metadata: Metadata = { title: "Offline" };
+export const metadata: Metadata = { title: "Niste na mreži" };
 // Static so the service worker can precache it; shown in both languages.
 export const dynamic = "force-static";
 

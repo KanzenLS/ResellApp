@@ -3,13 +3,14 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Resell — Reselling Manager",
+    name: "Resell — upravljanje preprodajom",
     short_name: "Resell",
-    description: "Track inventory, investments, sales and profit of your reselling.",
+    description: "Pratite inventar, investicije, prodaju i profit od preprodaje.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     display_override: ["standalone", "minimal-ui"],
+    lang: "sr-Latn",
     orientation: "portrait",
     background_color: "#f9fafb",
     theme_color: "#1f2125",
@@ -21,8 +22,8 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "Add product", short_name: "Add", url: "/add", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
-      { name: "Inventory", url: "/inventory", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Dodaj proizvod", short_name: "Dodaj", url: "/add", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
+      { name: "Inventar", url: "/inventory", icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }] },
     ],
   };
 }

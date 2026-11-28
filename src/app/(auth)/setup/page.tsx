@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { getDict } from "@/lib/i18n";
@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SetupForm } from "../auth-forms";
 
-export const metadata: Metadata = { title: "Setup" };
+export const generateMetadata = () => pageTitle((t) => t.auth.setupTitle);
 
 export default async function SetupPage() {
   const [jar, open] = await Promise.all([cookies(), registrationOpen()]);

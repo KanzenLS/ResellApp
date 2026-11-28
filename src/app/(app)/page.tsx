@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pageTitle } from "@/lib/i18n/server";
 import { Suspense } from "react";
 import { Banknote, Boxes, CirclePlus, Coins, Package, PackageCheck, Percent, PiggyBank, Receipt, ShoppingBag, Sparkles, TrendingUp, Wallet, Wrench } from "lucide-react";
 import { getGoals, loadDataset, signedImageMap } from "@/lib/data";
@@ -24,6 +25,8 @@ import { Button } from "@/components/ui/button";
 import { EmptyState, KpiCard, Money, PageHeader, Pct, SectionCard, StatRow } from "@/components/shared";
 import { RangePicker } from "@/components/range-picker";
 import { GoalsCard, HighlightCard, ProductList, RevenueProfitChart, type MiniProduct } from "@/components/dashboard/widgets";
+
+export const generateMetadata = () => pageTitle((t) => t.nav.dashboard);
 
 type SP = Promise<{ range?: string; from?: string; to?: string }>;
 

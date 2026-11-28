@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import { Suspense } from "react";
 import { loadDataset, signedImageMap } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/shared";
 import { RangePicker } from "@/components/range-picker";
 import { AnalyticsView, type AnalyticsData } from "@/components/analytics/analytics-view";
 
-export const metadata: Metadata = { title: "Analytics" };
+export const generateMetadata = () => pageTitle((t) => t.nav.analytics);
 
 type SP = Promise<{ range?: string; from?: string; to?: string; g?: string }>;
 

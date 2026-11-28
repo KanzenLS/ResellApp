@@ -9,6 +9,8 @@ import { todayISO } from "@/lib/dates";
 import { dbFail, fail, ok, zodFail, type ActionResult } from "@/lib/actions";
 import { expenseInput, formToObject, productInput, saleInput, uuid, type ExpenseInput, type ProductInput } from "@/lib/validation";
 import { PRODUCT_COLUMNS, type ProductRow } from "@/lib/types";
+import { getSettings } from "@/lib/data";
+import { getDict } from "@/lib/i18n";
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const IMAGE_TYPES: Record<string, string> = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" };
@@ -182,7 +184,7 @@ export async function duplicateProduct(id: string): Promise<ActionResult<{ id: s
     .from("products")
     .insert({
       user_id: userId,
-      name: `${src.name} (copy)`.slice(0, 200),
+      name: `${src.name} (${getDict((await getSettings()).language).common.copy})`.slice(0, 200),
       image_path: imagePath,
       category_id: src.category_id,
       brand: src.brand,

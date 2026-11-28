@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import Link from "next/link";
 import { ChevronRight, Database, LogOut, SlidersHorizontal, Store, Tags, Target, User } from "lucide-react";
 import { getSettings } from "@/lib/data";
@@ -7,7 +7,7 @@ import { signOut } from "@/app/actions/auth";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/shared";
 
-export const metadata: Metadata = { title: "Settings" };
+export const generateMetadata = () => pageTitle((t) => t.nav.settings);
 
 export default async function SettingsPage() {
   const t = getDict((await getSettings()).language);

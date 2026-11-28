@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import { getSettings } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { SettingsShell } from "@/components/settings/settings-shell";
 import { PreferencesForm } from "@/components/settings/forms";
 
-export const metadata: Metadata = { title: "Preferences" };
+export const generateMetadata = () => pageTitle((t) => t.settings.preferences);
 
 export default async function PreferencesPage() {
   const t = getDict((await getSettings()).language);

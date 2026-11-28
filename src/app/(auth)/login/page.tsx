@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import { pageTitle } from "@/lib/i18n/server";
 import { cookies } from "next/headers";
 import { getDict } from "@/lib/i18n";
 import { registrationOpen } from "@/app/actions/auth";
 import { LoginForm } from "../auth-forms";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const generateMetadata = () => pageTitle((t) => t.auth.signIn);
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
   const [{ next, error }, jar, open] = await Promise.all([searchParams, cookies(), registrationOpen()]);
